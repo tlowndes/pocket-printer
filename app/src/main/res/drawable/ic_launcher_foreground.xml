@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logo: a black printer with a sheet coming out, and a few dithered dots on the paper. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Paper, coming out of the slot -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M37,22 H71 V52 H37 Z"
+        android:strokeColor="#111111"
+        android:strokeWidth="3" />
+    <!-- Dithered dots -->
+    <path
+        android:fillColor="#111111"
+        android:pathData="M41,28 h5 v5 h-5 z M51,28 h5 v5 h-5 z M61,28 h5 v5 h-5 z M46,36 h5 v5 h-5 z M56,36 h5 v5 h-5 z M41,44 h5 v5 h-5 z M61,44 h5 v5 h-5 z" />
+    <!-- Printer body -->
+    <path
+        android:fillColor="#111111"
+        android:pathData="M22,50 H86 A6,6 0 0 1 92,56 V78 A6,6 0 0 1 86,84 H22 A6,6 0 0 1 16,78 V56 A6,6 0 0 1 22,50 Z" />
+    <!-- Paper slot -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M30,60 H78 V64 H30 Z" />
+    <!-- Output indicator -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M72,70 h8 v4 h-8 z" />
+</vector>
