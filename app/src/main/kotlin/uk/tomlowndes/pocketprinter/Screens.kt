@@ -77,12 +77,13 @@ fun PocketApp(vm: PrinterViewModel) {
     Column(Modifier.fillMaxSize().safeDrawingPadding().padding(horizontal = 24.dp, vertical = 20.dp)) {
         val printer = s.printer
         when {
-            s.choosing || printer == null -> PrinterSetup(
+            s.choosing -> PrinterSetup(
                 found = s.found,
                 scanning = s.scanning,
                 allowed = allowed,
                 message = s.message,
-                canCancel = printer != null,
+                canCancel = true,
+                cancelLabel = if (printer == null) "Not now" else "Keep current printer",
                 onAllow = { permissions.launch(PrinterLink.permissions) },
                 onScan = vm::scan,
                 onChoose = vm::choose,
@@ -140,12 +141,13 @@ private fun ColumnScope.PrinterSetup(
     allowed: Boolean,
     message: String?,
     canCancel: Boolean,
+    cancelLabel: String,
     onAllow: () -> Unit,
     onScan: () -> Unit,
     onChoose: (PrinterInfo) -> Unit,
     onCancel: () -> Unit,
 ) {
-    Title("Find your printer")
+    Title("Connect your printer")
     Body("Switch on the M02 Pro and keep it close by, then scan.")
     Spacer(Modifier.height(20.dp))
 
@@ -165,7 +167,7 @@ private fun ColumnScope.PrinterSetup(
 
     message?.let { Notice(it) }
     if (canCancel) {
-        TextButton(onClick = onCancel) { Text("Keep current printer") }
+        TextButton(onClick = onCancel) { Text(cancelLabel) }
     }
 }
 
@@ -423,11 +425,11 @@ private fun ColumnScope.PrinterLine(printer: PrinterInfo?, onChange: () -> Unit)
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Text(
-            "Printing to ${printer?.name ?: "—"}",
+            if (printer == null) "No printer connected" else "Printing to ${printer.name}",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        TextButton(onClick = onChange) { Text("Change") }
+        TextButton(onClick = onChange) { Text(if (printer == null) "Connect" else "Change") }
     }
 }
 

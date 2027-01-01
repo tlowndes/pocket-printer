@@ -56,9 +56,8 @@ data class UiState(
 )
 
 class PrinterViewModel(private val app: Application) : AndroidViewModel(app) {
-    private val _state = MutableStateFlow(
-        PrinterLink.saved(app).let { saved -> UiState(printer = saved, choosing = saved == null) },
-    )
+    // The app opens on the photo screens, even with no printer: the printer is only asked for when printing.
+    private val _state = MutableStateFlow(UiState(printer = PrinterLink.saved(app)))
     val state: StateFlow<UiState> = _state.asStateFlow()
 
     private var prepJob: Job? = null
@@ -263,8 +262,13 @@ class PrinterViewModel(private val app: Application) : AndroidViewModel(app) {
 
     private fun send(job: PhotoJob, onDone: () -> Unit) {
         val s = _state.value
-        val printer = s.printer ?: return
         if (s.progress != null) return
+        val printer = s.printer
+        if (printer == null) {
+            // No printer yet: open the connect screen. The photo and queue stay put.
+            _state.update { it.copy(choosing = true, found = emptyList(), message = "Connect a printer to print. Your photo stays here.") }
+            return
+        }
         if (!PrinterLink.allowed(app)) {
             _state.update { it.copy(message = "Allow Bluetooth first") }
             return
